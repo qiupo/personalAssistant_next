@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --skip-install)",
+      "Bash(npm install)",
+      "Bash(pkill -f \"next dev\" || true)",
+      "Bash(npm run build 2>&1 | head -50)",
+      "Bash(npm run build 2>&1 | tail -100)",
+      "Bash(npm run build 2>&1 | tail -50)",
+      "Bash(npm run dev)",
+      "Bash(sleep 5 && curl -s http://localhost:3000 | head -20)",
+      "Bash(netstat -tlnp 2>/dev/null | grep :3000 || ss -tlnp | grep :3000)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(sleep 8 && curl -s http://localhost:3000 | head -30)",
+      "Bash(netstat -tlnp 2>/dev/null | grep :3000 || ss -tlnp 2>/dev/null | grep :3000)",
+      "Bash(sleep 5 && netstat -tlnp 2>/dev/null | grep :3000 || ss -tlnp 2>/dev/null | grep :3000 || echo \"Port 3000 not ready yet\")",
+      "Bash(sleep 10 && curl -I http://localhost:3000 2>&1 | head -5)",
+      "Bash(curl -s http://localhost:3000/api/models | jq . 2>/dev/null || curl -s http://localhost:3000/api/models)",
+      "Bash(sleep 3 && curl -s http://localhost:3000/api/models | jq '.data.openai')",
+      "Bash(sleep 10 && curl -s http://localhost:3000/api/models | jq '.data.openai.defaultModel')",
+      "Bash(sleep 5 && netstat -tlnp 2>/dev/null | grep :3000 || ss -tlnp 2>/dev/null | grep :3000 || echo \"Not ready yet\")",
+      "Bash(sleep 10 && curl -s http://localhost:3000/api/config | jq .)",
+      "Bash(curl -s http://localhost:3000/settings | grep -o \"<title>.*</title>\")",
+      "Bash(npm install @ant-design/plots)",
+      "Bash(lsof -ti:3001 | xargs kill -9 2>/dev/null || true)",
+      "Bash(curl -s http://localhost:3001/api/memory/test | head -50)"
+    ]
+  }
+}
